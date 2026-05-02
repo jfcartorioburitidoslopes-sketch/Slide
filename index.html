@@ -1,0 +1,2813 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfil Psicológico — Daiane dos Santos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;900&family=Bebas+Neue&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  --verde-escuro: #003c2f;
+  --verde-brasil: #009c3b;
+  --verde-claro: #2ecc71;
+  --amarelo: #ffdf00;
+  --amarelo-quente: #ffb800;
+  --vermelho: #e74c3c;
+  --branco: #ffffff;
+  --preto: #0a0e0c;
+  --somber-bg: #050807;
+  --somber-accent: #631c15;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+  background: var(--preto);
+  color: var(--branco);
+  overflow: hidden;
+  user-select: none;
+  cursor: none; /* Esconder cursor padrão para o magnético */
+}
+
+/* ============ CURSOR MAGNÉTICO ============ */
+.cursor-follower {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  background: var(--amarelo);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transition: transform 0.1s ease-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cursor-follower::after {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--amarelo);
+  border-radius: 50%;
+  opacity: 0.5;
+  animation: cursorPulse 2s infinite;
+}
+
+@keyframes cursorPulse {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+/* ============ TEAM CREDITS ============ */
+.team-credits {
+  margin-top: clamp(25px, 4vh, 40px);
+  background: rgba(0, 60, 47, 0.3);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 223, 0, 0.12);
+  border-radius: 20px;
+  padding: clamp(15px, 2.5vh, 25px) clamp(20px, 4vw, 40px);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  max-width: 700px;
+  align-self: center;
+}
+
+.s-final.active .team-credits {
+  animation: fadeInUp 0.8s 2s forwards;
+}
+
+.team-title {
+  font-family: 'Bebas Neue', sans-serif;
+  color: var(--amarelo);
+  font-size: 0.85rem;
+  letter-spacing: 5px;
+  margin-bottom: 18px;
+  opacity: 0.9;
+  display: block;
+}
+
+.team-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 40px;
+  list-style: none;
+}
+
+.team-member {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: clamp(0.75rem, 0.9vw, 0.88rem);
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(10px);
+  filter: blur(4px);
+}
+
+.s-final.active .team-member {
+  animation: memberReveal 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes memberReveal {
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+/* Delays sequenciais para os integrantes */
+.s-final.active .team-member:nth-child(1) { animation-delay: 2.3s; }
+.s-final.active .team-member:nth-child(2) { animation-delay: 2.4s; }
+.s-final.active .team-member:nth-child(3) { animation-delay: 2.5s; }
+.s-final.active .team-member:nth-child(4) { animation-delay: 2.6s; }
+.s-final.active .team-member:nth-child(5) { animation-delay: 2.7s; }
+.s-final.active .team-member:nth-child(6) { animation-delay: 2.8s; }
+.s-final.active .team-member:nth-child(7) { animation-delay: 2.9s; }
+.s-final.active .team-member:nth-child(8) { animation-delay: 3.0s; }
+
+@media (max-width: 600px) {
+  .team-list { grid-template-columns: 1fr; gap: 8px; }
+  .team-credits { padding: 15px 20px; }
+}
+
+/* ============ DECK ============ */
+.deck {
+  position: fixed;
+  inset: 0;
+  perspective: 2500px;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease;
+  transform: scale(0.9) translateX(100px);
+  filter: blur(20px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1) translateX(0);
+  filter: blur(0);
+  z-index: 10;
+}
+
+.slide.prev { transform: scale(0.9) translateX(-100px); filter: blur(20px); }
+
+.slide-inner {
+  width: min(1400px, 92vw);
+  height: min(820px, 88vh);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 5;
+  padding: 2vh 0;
+}
+
+/* ============ NAVIGATION ============ */
+.nav {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 100;
+  background: rgba(10, 14, 12, 0.85);
+  backdrop-filter: blur(20px);
+  padding: 8px 14px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 223, 0, 0.25);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.nav-btn {
+  background: transparent;
+  color: var(--amarelo);
+  border: 1px solid rgba(255, 223, 0, 0.3);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  background: var(--amarelo);
+  color: var(--verde-escuro);
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(255, 223, 0, 0.6);
+}
+
+.counter {
+  color: var(--amarelo);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 1.5px;
+  padding: 0 8px;
+  min-width: 50px;
+  text-align: center;
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--verde-brasil), var(--amarelo));
+  z-index: 200;
+  transition: width 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  box-shadow: 0 0 8px var(--amarelo);
+}
+
+/* ============ FUNDOS ============ */
+.bg-base {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(0, 156, 59, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(255, 223, 0, 0.08) 0%, transparent 50%),
+    linear-gradient(135deg, #001210 0%, #002218 100%);
+  z-index: 1;
+}
+
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.deco-1 {
+  width: 50vw; height: 50vw;
+  max-width: 600px; max-height: 600px;
+  background: radial-gradient(circle, rgba(0, 156, 59, 0.15), transparent 70%);
+  top: -20%; right: -15%;
+  animation: float-deco 12s ease-in-out infinite;
+}
+
+.deco-2 {
+  width: 40vw; height: 40vw;
+  max-width: 400px; max-height: 400px;
+  background: radial-gradient(circle, rgba(255, 223, 0, 0.1), transparent 70%);
+  bottom: -15%; left: -10%;
+  animation: float-deco 14s ease-in-out infinite reverse;
+}
+
+@keyframes float-deco {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -30px) scale(1.05); }
+}
+
+/* ============ CAPA ============ */
+.s-capa .bg-base {
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(0, 156, 59, 0.4) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 50%, rgba(255, 223, 0, 0.25) 0%, transparent 60%),
+    linear-gradient(135deg, #001f17 0%, #003c2f 50%, #001210 100%);
+}
+
+/* ============ SOMBER THEME ============ */
+.s-somber .bg-base {
+  background: 
+    radial-gradient(circle at 50% 50%, rgba(99, 28, 21, 0.15), transparent 70%),
+    linear-gradient(135deg, #050807 0%, #1a0a0a 100%) !important;
+}
+
+.s-somber .slide-title .red {
+  color: var(--vermelho);
+  text-shadow: 0 0 15px rgba(231, 76, 60, 0.4);
+  animation: flicker 4s infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+  52% { opacity: 0.9; }
+  54% { opacity: 0.7; }
+}
+
+.mist-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.4;
+  overflow: hidden;
+}
+
+.mist {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 60%);
+  animation: mist-move 20s linear infinite;
+}
+
+@keyframes mist-move {
+  from { transform: translate(-10%, -10%) rotate(0deg); }
+  to { transform: translate(10%, 10%) rotate(360deg); }
+}
+
+.particles { position: absolute; inset: 0; overflow: hidden; z-index: 3; }
+
+.particle {
+  position: absolute;
+  background: var(--amarelo);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+@keyframes rotate-angle {
+  to { --angle: 360deg; }
+}
+
+/* ============ INJURY NARRATIVE ANIMATION ============ */
+.s-injury-anim.active .bg-base {
+  animation: injury-bg 10s infinite;
+}
+
+@keyframes injury-bg {
+  0%, 45% { background: linear-gradient(135deg, #001f17 0%, #003c2f 100%); }
+  46% { background: #631c15; } /* Flash */
+  50%, 99.9% { background: linear-gradient(135deg, #1a0505 0%, #050000 100%); }
+  100% { background: linear-gradient(135deg, #001f17 0%, #003c2f 100%); }
+}
+
+.s-injury-anim.active .slide-inner {
+  animation: injury-shake 10s infinite;
+}
+
+@keyframes injury-shake {
+  0%, 45% { transform: translate(0, 0); }
+  46% { transform: translate(10px, -10px); }
+  47% { transform: translate(-10px, 10px); }
+  48% { transform: translate(8px, 8px); }
+  49% { transform: translate(-5px, -5px); }
+  50%, 100% { transform: translate(0, 0); }
+}
+
+.s-injury-anim.active .slide-title .accent {
+  animation: injury-text 10s infinite;
+}
+
+@keyframes injury-text {
+  0%, 45% { color: var(--amarelo); }
+  46%, 99.9% { color: #e74c3c; }
+  100% { color: var(--amarelo); }
+}
+
+.flash-overlay {
+  position: absolute;
+  inset: 0;
+  background: #ff0000;
+  opacity: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.s-injury-anim.active .flash-overlay {
+  animation: injury-flash 10s infinite;
+}
+
+@keyframes injury-flash {
+  0%, 45% { opacity: 0; }
+  46% { opacity: 0.6; }
+  48%, 100% { opacity: 0; }
+}
+
+.s-injury-anim.active .lead strong {
+  animation: injury-strong-text 10s infinite;
+}
+
+@keyframes injury-strong-text {
+  0%, 45% { color: var(--amarelo); }
+  46%, 99.9% { color: #e74c3c; }
+  100% { color: var(--amarelo); }
+}
+
+/* Specificity increase to ensure scaleIn doesn't override injury-box-color */
+section.s-injury-anim.active .concept-box {
+  animation: scaleIn 0.7s 1s forwards, injury-box-color 10s infinite;
+}
+
+@keyframes injury-box-color {
+  0%, 45% { 
+    background: var(--amarelo);
+    box-shadow: 0 15px 40px rgba(255, 223, 0, 0.25);
+  }
+  46%, 99.9% { 
+    background: #0a0e0c;
+    box-shadow: 0 15px 40px rgba(231, 76, 60, 0.4);
+    border: 1px solid rgba(231, 76, 60, 0.2);
+  }
+  100% { 
+    background: var(--amarelo);
+    box-shadow: 0 15px 40px rgba(255, 223, 0, 0.25);
+  }
+}
+
+.s-injury-anim.active .concept-box::before {
+  animation: rotate-angle 4s linear infinite, injury-border-color 10s infinite;
+}
+
+@keyframes injury-border-color {
+  0%, 45% { background: conic-gradient(from var(--angle), transparent 70%, rgba(255, 255, 255, 0.9) 85%, var(--amarelo) 95%, transparent 100%); }
+  46%, 99.9% { background: conic-gradient(from var(--angle), transparent 70%, rgba(231, 76, 60, 1) 85%, #ff0000 95%, transparent 100%); }
+  100% { background: conic-gradient(from var(--angle), transparent 70%, rgba(255, 255, 255, 0.9) 85%, var(--amarelo) 95%, transparent 100%); }
+}
+
+.s-injury-anim.active .concept-label, 
+.s-injury-anim.active .quote-author {
+  animation: injury-label-color 10s infinite;
+}
+
+@keyframes injury-label-color {
+  0%, 45% { color: var(--verde-escuro); }
+  46%, 99.9% { color: #ff8080; }
+  100% { color: var(--verde-escuro); }
+}
+
+.s-injury-anim.active .quote-text {
+  animation: injury-quote-text 10s infinite;
+}
+
+@keyframes injury-quote-text {
+  0%, 45% { color: var(--branco); }
+  46%, 99.9% { color: #e74c3c; }
+  100% { color: var(--branco); }
+}
+
+/* ============ PRESSURE NARRATIVE (WEIGHT OF A NATION) ============ */
+.s-pressure-anim {
+  overflow: hidden;
+}
+
+.pressure-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 0;
+  position: relative;
+  z-index: 5;
+  height: 140px;
+}
+
+.athlete-silhouette {
+  width: 100px;
+  height: 100px;
+  opacity: 0;
+  transform: translateY(15px);
+  filter: drop-shadow(0 0 10px rgba(231, 76, 60, 0.2));
+}
+
+.active .athlete-silhouette {
+  animation: athlete-entry 1s 0.5s forwards;
+}
+
+@keyframes athlete-entry {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pressure-aura {
+  position: absolute;
+  top: -30px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(231, 76, 60, 0.4) 0%, rgba(99, 28, 21, 0.2) 40%, transparent 80%);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.5);
+  filter: blur(25px);
+  mix-blend-mode: screen;
+}
+
+.active .pressure-aura {
+  animation: aura-pulse 4s infinite alternate ease-in-out, aura-grow 6s forwards 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes aura-pulse {
+  0% { transform: scale(1); opacity: 0.3; filter: blur(25px); }
+  100% { transform: scale(1.1); opacity: 0.5; filter: blur(35px); }
+}
+
+@keyframes aura-grow {
+  0% { transform: scale(0.5); opacity: 0; }
+  20% { opacity: 0.4; transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { opacity: 0.7; transform: scale(1.6); }
+}
+
+.p-line {
+  position: absolute;
+  width: 3px;
+  height: 50px;
+  background: linear-gradient(to top, transparent, #ffdf00, #e74c3c, transparent);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 0 10px #e74c3c);
+  border-radius: 50%;
+}
+
+.active .card.negative {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.active .card.negative:nth-child(1) { animation: card-up 0.8s 1.5s forwards; }
+.active .card.negative:nth-child(2) { animation: card-up 0.8s 3.0s forwards; }
+.active .card.negative:nth-child(3) { animation: card-up 0.8s 4.5s forwards; }
+
+@keyframes card-up {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cinematic Energy Flow */
+.active .p-line-1 { animation: energy-flow-1 1.5s 1.8s ease-in forwards; }
+.active .p-line-2 { animation: energy-flow-2 1.5s 3.3s ease-in forwards; }
+.active .p-line-3 { animation: energy-flow-3 1.5s 4.8s ease-in forwards; }
+
+@keyframes energy-flow-1 {
+  0% { opacity: 0; transform: translate(-200px, 80px) rotate(45deg) scaleY(0.5); }
+  50% { opacity: 0.8; transform: translate(-100px, 20px) rotate(45deg) scaleY(1.5); }
+  100% { opacity: 0; transform: translate(0px, -40px) rotate(45deg) scaleY(0); }
+}
+
+@keyframes energy-flow-2 {
+  0% { opacity: 0; transform: translate(0px, 80px) scaleY(0.5); }
+  50% { opacity: 0.8; transform: translate(0px, 20px) scaleY(1.5); }
+  100% { opacity: 0; transform: translate(0px, -40px) scaleY(0); }
+}
+
+@keyframes energy-flow-3 {
+  0% { opacity: 0; transform: translate(200px, 80px) rotate(-45deg) scaleY(0.5); }
+  50% { opacity: 0.8; transform: translate(100px, 20px) rotate(-45deg) scaleY(1.5); }
+  100% { opacity: 0; transform: translate(0px, -40px) rotate(-45deg) scaleY(0); }
+}
+
+.impact-wave {
+  position: absolute;
+  width: 100px; height: 100px;
+  border: 2px solid #e74c3c;
+  border-radius: 50%;
+  top: 70%; left: 20%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  z-index: 1;
+}
+
+.s-injury-anim.active .impact-wave {
+  animation: injury-wave 10s infinite;
+}
+
+@keyframes injury-wave {
+  0%, 46% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  47% { opacity: 0.8; }
+  55% { transform: translate(-50%, -50%) scale(4); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.s-capa.active .particle, .s-final.active .particle {
+  animation: float-up 8s linear infinite;
+}
+
+@keyframes float-up {
+  0% { transform: translateY(110vh) scale(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 0.8; }
+  100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 223, 0, 0.15);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ring-1 { width: 70vmin; height: 70vmin; top: 50%; left: 50%; margin-top: -35vmin; margin-left: -35vmin; animation: spin 30s linear infinite; }
+.ring-2 { width: 50vmin; height: 50vmin; top: 50%; left: 50%; margin-top: -25vmin; margin-left: -25vmin; border-color: rgba(0, 156, 59, 0.25); animation: spin 22s linear infinite reverse; }
+.ring-3 { width: 90vmin; height: 90vmin; top: 50%; left: 50%; margin-top: -45vmin; margin-left: -45vmin; border-color: rgba(255, 255, 255, 0.06); animation: spin 40s linear infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.capa-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px, 1.8vh, 20px);
+}
+
+.capa-tag {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(0.9rem, 1.4vw, 1.3rem);
+  letter-spacing: 6px;
+  color: var(--amarelo);
+  padding: 8px 24px;
+  border: 1px solid rgba(255, 223, 0, 0.3);
+  border-radius: 50px;
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.s-capa.active .capa-tag { animation: fadeInDown 0.8s 0.3s forwards; }
+
+/* SVG da Daiane na capa - sem fundo, integrada */
+.capa-svg-wrap {
+  width: clamp(180px, 28vh, 280px);
+  height: clamp(180px, 28vh, 280px);
+  position: relative;
+  opacity: 0;
+  transform: scale(0.5);
+  filter: drop-shadow(0 20px 40px rgba(255, 223, 0, 0.4));
+}
+
+.s-capa.active .capa-svg-wrap {
+  animation: scaleIn 1s 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.capa-svg-wrap svg {
+  width: 100%;
+  height: 100%;
+}
+
+.capa-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 900;
+  line-height: 0.95;
+  background: linear-gradient(135deg, #fff 0%, #ffdf00 50%, #009c3b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0;
+}
+
+.s-capa.active .capa-title { animation: titleReveal 1.2s 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+
+.capa-subtitle {
+  font-size: clamp(0.95rem, 1.5vw, 1.3rem);
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 300;
+  letter-spacing: 2px;
+  opacity: 0;
+}
+
+.s-capa.active .capa-subtitle { animation: fadeIn 0.8s 1.3s forwards; }
+
+.capa-meta {
+  display: flex;
+  justify-content: center;
+  gap: clamp(20px, 5vw, 50px);
+  flex-wrap: wrap;
+  margin-top: 10px;
+  opacity: 0;
+}
+
+.s-capa.active .capa-meta { animation: fadeInUp 0.8s 1.6s forwards; }
+
+.meta-item { text-align: left; }
+.meta-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.8rem;
+  color: var(--amarelo);
+  letter-spacing: 2.5px;
+  margin-bottom: 4px;
+}
+.meta-value {
+  font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+  color: var(--branco);
+  font-weight: 500;
+}
+
+/* ============ SLIDE NUMBER ============ */
+.slide-number {
+  position: absolute;
+  top: 2vh;
+  right: 0;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(5rem, 12vw, 11rem);
+  color: rgba(255, 223, 0, 0.04);
+  line-height: 1;
+  z-index: 1;
+  pointer-events: none;
+  letter-spacing: -5px;
+}
+
+/* ============ HEADERS ============ */
+.slide-eyebrow {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 5px;
+  color: var(--amarelo);
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  transform: translateX(-30px);
+}
+
+.slide-eyebrow::before {
+  content: '';
+  width: 30px;
+  height: 2px;
+  background: var(--amarelo);
+}
+
+.slide.active .slide-eyebrow { animation: slideInLeft 0.7s 0.3s forwards; }
+
+.slide-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4.5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: clamp(12px, 2vh, 22px);
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.slide.active .slide-title { animation: slideInUp 0.8s 0.5s forwards; }
+
+.slide-title .accent { color: var(--amarelo); font-style: italic; }
+.slide-title .green { color: var(--verde-claro); }
+.slide-title .red { color: var(--vermelho); font-style: italic; }
+
+.lead {
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
+  font-weight: 300;
+  max-width: 900px;
+  opacity: 0;
+  transform: translateY(20px);
+  margin-bottom: clamp(12px, 1.8vh, 18px);
+}
+
+.slide.active .lead { animation: slideInUp 0.8s 0.7s forwards; }
+
+.lead strong { color: var(--amarelo); font-weight: 600; }
+
+/* ============ CARDS ============ */
+.cards-grid { display: grid; gap: clamp(12px, 1.5vw, 18px); }
+.cards-2 { grid-template-columns: repeat(2, 1fr); }
+.cards-3 { grid-template-columns: repeat(3, 1fr); }
+.cards-4 { grid-template-columns: repeat(4, 1fr); }
+
+.card {
+  background: linear-gradient(135deg, rgba(0, 156, 59, 0.1) 0%, rgba(0, 60, 47, 0.18) 100%);
+  border: 1px solid rgba(255, 223, 0, 0.18);
+  border-radius: 16px;
+  padding: clamp(15px, 2vh, 22px);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+  backdrop-filter: blur(15px);
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 223, 0, 0.1), transparent);
+  transform: rotate(45deg);
+  transition: 0.6s;
+  pointer-events: none;
+}
+
+.card:hover::after {
+  left: 100%;
+}
+
+/* ============ MODO DE FOCO PROFUNDO ============ */
+.slide-inner {
+  transition: all 0.5s ease;
+}
+
+/* Quando um elemento está focado (por mouse ou teclado), os outros suavizam */
+.slide-inner:is(.has-focus, :has(.card:hover, .concept-box:hover, .pillar:hover, .stat:hover, .tl-item:hover)) .card:not(.focused):not(:hover),
+.slide-inner:is(.has-focus, :has(.card:hover, .concept-box:hover, .pillar:hover, .stat:hover, .tl-item:hover)) .concept-box:not(.focused):not(:hover),
+.slide-inner:is(.has-focus, :has(.card:hover, .concept-box:hover, .pillar:hover, .stat:hover, .tl-item:hover)) .pillar:not(.focused):not(:hover),
+.slide-inner:is(.has-focus, :has(.card:hover, .concept-box:hover, .pillar:hover, .stat:hover, .tl-item:hover)) .stat:not(.focused):not(:hover),
+.slide-inner:is(.has-focus, :has(.card:hover, .concept-box:hover, .pillar:hover, .stat:hover, .tl-item:hover)) .tl-item:not(.focused):not(:hover) {
+  opacity: 0.15;
+  filter: blur(10px) grayscale(0.8);
+  transform: scale(0.94);
+}
+
+.card:hover, .card.focused, 
+.concept-box:hover, .concept-box.focused, 
+.pillar:hover, .pillar.focused, 
+.stat:hover, .stat.focused {
+  z-index: 100;
+  border-color: var(--amarelo);
+  box-shadow: 0 0 60px rgba(255, 223, 0, 0.4);
+  transform: scale(1.05) translateY(-5px) !important;
+  opacity: 1 !important;
+  filter: blur(0) grayscale(0) !important;
+}
+
+.card.negative {
+  background: linear-gradient(135deg, rgba(231, 76, 60, 0.08) 0%, rgba(80, 20, 20, 0.18) 100%);
+  border-color: rgba(231, 76, 60, 0.25);
+}
+
+.card.negative .card-icon {
+  background: linear-gradient(135deg, var(--vermelho), #c0392b);
+  box-shadow: 0 6px 16px rgba(231, 76, 60, 0.3);
+}
+
+.slide.active .card { animation: cardEntry 0.7s forwards; }
+
+.slide.active .card:nth-child(1) { animation-delay: 0.9s; }
+.slide.active .card:nth-child(2) { animation-delay: 1.05s; }
+.slide.active .card:nth-child(3) { animation-delay: 1.2s; }
+.slide.active .card:nth-child(4) { animation-delay: 1.35s; }
+.slide.active .card:nth-child(5) { animation-delay: 1.5s; }
+.slide.active .card:nth-child(6) { animation-delay: 1.65s; }
+
+@keyframes cardEntry { to { opacity: 1; transform: translateY(0) scale(1); } }
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: linear-gradient(180deg, var(--amarelo), var(--verde-brasil));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.5s ease;
+}
+
+.card.negative::before { background: linear-gradient(180deg, var(--vermelho), #800020); }
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--amarelo);
+  box-shadow: 0 15px 40px rgba(255, 223, 0, 0.18);
+}
+
+.card.negative:hover {
+  border-color: var(--vermelho);
+  box-shadow: 0 15px 40px rgba(231, 76, 60, 0.2);
+}
+
+.card:hover::before { transform: scaleY(1); }
+
+.card-icon {
+  width: clamp(36px, 4.5vh, 44px);
+  height: clamp(36px, 4.5vh, 44px);
+  background: linear-gradient(135deg, var(--amarelo), var(--amarelo-quente));
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  margin-bottom: clamp(8px, 1vh, 12px);
+  box-shadow: 0 6px 16px rgba(255, 223, 0, 0.3);
+}
+
+.card-title {
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  font-weight: 700;
+  margin-bottom: clamp(6px, 0.8vh, 10px);
+  color: var(--branco);
+}
+
+.card-text {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: clamp(0.78rem, 0.95vw, 0.92rem);
+  line-height: 1.5;
+}
+
+/* ============ TWO COLUMN ============ */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 4vw, 50px);
+  align-items: center;
+  flex: 1;
+}
+
+.col-svg {
+  width: 100%;
+  max-height: 55vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.85) rotateY(-15deg);
+  position: relative;
+}
+
+.slide.active .col-svg {
+  animation: imageReveal 1s 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes imageReveal { to { opacity: 1; transform: scale(1) rotateY(0); } }
+
+.col-svg svg {
+  width: 100%;
+  height: 100%;
+  max-height: 55vh;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 30px rgba(255, 223, 0, 0.15));
+}
+
+/* Glow pulsante atrás da SVG */
+.col-svg::before {
+  content: '';
+  position: absolute;
+  inset: 10%;
+  background: radial-gradient(circle, rgba(255, 223, 0, 0.15), transparent 70%);
+  border-radius: 50%;
+  animation: pulse-glow 4s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+/* ============ TIMELINE HORIZONTAL ANIMADA ============ */
+.timeline-wrap {
+  position: relative;
+  margin-top: clamp(20px, 4vh, 35px);
+  padding: 0 20px;
+}
+
+/* Container fixo da linha — controla largura E altura */
+.timeline-line-container {
+  position: absolute;
+  top: 30px;
+  left: 5%;
+  right: 5%;
+  height: 3px;
+  z-index: 1;
+}
+
+.timeline-track {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 223, 0, 0.15);
+  border-radius: 2px;
+}
+
+.timeline-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--amarelo), var(--verde-claro), var(--amarelo));
+  background-size: 200% 100%;
+  border-radius: 2px;
+  box-shadow: 0 0 8px var(--amarelo), 0 0 4px var(--verde-claro);
+}
+
+.slide.active .timeline-fill {
+  animation: drawLine 3s 0.5s cubic-bezier(0.65, 0, 0.35, 1) forwards,
+             gradientShift 3s 3.5s linear infinite;
+}
+
+@keyframes drawLine {
+  to { width: 100%; }
+}
+
+@keyframes gradientShift {
+  to { background-position: 200% 0; }
+}
+
+.timeline-runner {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  background: var(--amarelo);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--amarelo), 0 0 24px rgba(255, 223, 0, 0.5);
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  opacity: 0;
+}
+
+.slide.active .timeline-runner {
+  animation: runnerMove 3s 0.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes runnerMove {
+  0% { left: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+.timeline-horiz {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  z-index: 2;
+}
+
+.tl-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  padding: 0 8px;
+  opacity: 0;
+}
+
+.tl-item.negative .tl-dot {
+  background: var(--vermelho);
+  color: white;
+  box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.2), 0 8px 20px rgba(231, 76, 60, 0.5);
+  animation: pulse-dot-red 3s ease-in-out infinite;
+}
+
+.tl-item.negative .tl-title { color: var(--vermelho); }
+
+.slide.active .tl-item:nth-child(1) { animation: tlPop 0.5s 0.6s forwards; }
+.slide.active .tl-item:nth-child(2) { animation: tlPop 0.5s 1.0s forwards; }
+.slide.active .tl-item:nth-child(3) { animation: tlPop 0.5s 1.4s forwards; }
+.slide.active .tl-item:nth-child(4) { animation: tlPop 0.5s 1.8s forwards; }
+.slide.active .tl-item:nth-child(5) { animation: tlPop 0.5s 2.2s forwards; }
+.slide.active .tl-item:nth-child(6) { animation: tlPop 0.5s 2.6s forwards; }
+
+@keyframes tlPop {
+  0% { opacity: 0; transform: translateY(20px) scale(0.5); }
+  60% { transform: translateY(-5px) scale(1.1); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.tl-dot {
+  width: 60px;
+  height: 60px;
+  background: var(--amarelo);
+  color: var(--verde-escuro);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  box-shadow: 0 0 0 4px rgba(255, 223, 0, 0.2), 0 8px 20px rgba(255, 223, 0, 0.4);
+  position: relative;
+  z-index: 3;
+  animation: pulse-dot 3s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(255, 223, 0, 0.2), 0 8px 20px rgba(255, 223, 0, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(255, 223, 0, 0.05), 0 8px 30px rgba(255, 223, 0, 0.7); }
+}
+
+@keyframes pulse-dot-red {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.2), 0 8px 20px rgba(231, 76, 60, 0.5); }
+  50% { box-shadow: 0 0 0 10px rgba(231, 76, 60, 0.05), 0 8px 30px rgba(231, 76, 60, 0.8); }
+}
+
+.tl-title {
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  font-weight: 700;
+  color: var(--amarelo);
+  margin-bottom: 6px;
+}
+
+.tl-text {
+  font-size: clamp(0.72rem, 0.85vw, 0.82rem);
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.4;
+}
+
+/* ============ STATS ============ */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(12px, 1.5vw, 18px);
+  margin-top: clamp(15px, 2vh, 25px);
+}
+
+.stat {
+  text-align: center;
+  padding: clamp(15px, 2.5vh, 25px) clamp(10px, 1.5vw, 18px);
+  background: linear-gradient(135deg, rgba(0, 156, 59, 0.12), rgba(255, 223, 0, 0.06));
+  border-radius: 16px;
+  border: 1px solid rgba(255, 223, 0, 0.18);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.stat.negative {
+  background: linear-gradient(135deg, rgba(231, 76, 60, 0.1), rgba(150, 30, 30, 0.06));
+  border-color: rgba(231, 76, 60, 0.25);
+}
+
+.slide.active .stat { animation: popIn 0.7s forwards; }
+.slide.active .stat:nth-child(1) { animation-delay: 0.9s; }
+.slide.active .stat:nth-child(2) { animation-delay: 1.05s; }
+.slide.active .stat:nth-child(3) { animation-delay: 1.2s; }
+.slide.active .stat:nth-child(4) { animation-delay: 1.35s; }
+
+.stat-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--amarelo), var(--verde-claro));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+
+.stat.negative .stat-number {
+  background: linear-gradient(135deg, var(--vermelho), #ff8080);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.stat-label {
+  font-size: clamp(0.75rem, 0.9vw, 0.88rem);
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 8px;
+  letter-spacing: 1px;
+}
+
+/* ============ QUOTE ============ */
+.quote-block {
+  position: relative;
+  padding: clamp(25px, 4vh, 40px) clamp(30px, 5vw, 60px);
+  margin-top: clamp(15px, 2vh, 25px);
+  background: linear-gradient(135deg, rgba(0, 156, 59, 0.18), rgba(0, 60, 47, 0.35));
+  border-radius: 20px;
+  border-left: 5px solid var(--amarelo);
+  opacity: 0;
+  transform: translateY(25px);
+}
+
+.slide.active .quote-block { animation: slideInUp 0.9s 0.8s forwards; }
+
+.quote-block::before {
+  content: '"';
+  position: absolute;
+  top: -20px; left: 20px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(5rem, 9vw, 8rem);
+  color: var(--amarelo);
+  line-height: 1;
+  opacity: 0.4;
+}
+
+.quote-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--branco);
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.quote-author {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 3px;
+  color: var(--amarelo);
+  font-size: clamp(0.85rem, 1vw, 0.95rem);
+}
+
+/* ============ CONCEPT BOX (BALÃO AMARELO) COM LUZ CIRCULANDO ============ */
+.concept-box {
+  background: linear-gradient(135deg, var(--amarelo) 0%, var(--amarelo-quente) 100%);
+  color: var(--verde-escuro);
+  padding: clamp(20px, 3vh, 30px);
+  border-radius: 16px;
+  margin-top: clamp(15px, 2vh, 20px);
+  position: relative;
+  overflow: visible;
+  opacity: 0;
+  transform: scale(0.95);
+  box-shadow: 0 15px 40px rgba(255, 223, 0, 0.25);
+  z-index: 1;
+}
+
+.slide.active .concept-box { animation: scaleIn 0.7s 1s forwards; }
+
+/* Borda animada com luz circulando */
+.concept-box::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  padding: 3px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--angle),
+    transparent 70%,
+    rgba(255, 255, 255, 0.9) 85%,
+    var(--amarelo) 95%,
+    transparent 100%
+  );
+  -webkit-mask: 
+     linear-gradient(#fff 0 0) content-box, 
+     linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 1;
+  animation: rotate-angle 4s linear infinite;
+  pointer-events: none;
+  filter: blur(1.5px);
+}
+
+@keyframes rotate-angle {
+  to { --angle: 360deg; }
+}
+
+/* Variante Vermelha para Slides de Impacto/Conclusão */
+.concept-box.s-red-glow::before {
+  background: conic-gradient(
+    from var(--angle),
+    transparent 70%,
+    rgba(255, 0, 0, 1) 85%,
+    #ff0000 95%,
+    transparent 100%
+  );
+  filter: blur(2.5px);
+}
+
+.concept-box::after {
+  content: '';
+  position: absolute;
+  top: -50%; right: -20%;
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, rgba(0, 60, 47, 0.2), transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+
+.concept-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(0.75rem, 0.9vw, 0.88rem);
+  letter-spacing: 3px;
+  color: var(--verde-escuro);
+  opacity: 0.8;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 2;
+}
+
+.concept-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.4;
+  position: relative;
+  z-index: 2;
+}
+
+/* ============ COMPARISON ============ */
+.comparison {
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr;
+  gap: 15px;
+  margin-top: clamp(15px, 2vh, 25px);
+  align-items: stretch;
+}
+
+.comp-side {
+  padding: clamp(20px, 3vh, 30px);
+  border-radius: 16px;
+  position: relative;
+  opacity: 0;
+}
+
+.comp-side.left {
+  background: linear-gradient(135deg, rgba(231, 76, 60, 0.15), rgba(80, 20, 20, 0.3));
+  border: 1px solid rgba(231, 76, 60, 0.3);
+  transform: translateX(-30px);
+}
+
+.comp-side.right {
+  background: linear-gradient(135deg, rgba(0, 156, 59, 0.2), rgba(0, 60, 47, 0.3));
+  border: 1px solid rgba(46, 204, 113, 0.4);
+  transform: translateX(30px);
+}
+
+.slide.active .comp-side.left { animation: slideInLeft 0.8s 0.7s forwards; }
+.slide.active .comp-side.right { animation: slideInRight 0.8s 0.7s forwards; }
+
+.comp-vs {
+  display: grid;
+  place-items: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  color: var(--amarelo);
+  font-weight: 900;
+  opacity: 0;
+}
+
+.slide.active .comp-vs { animation: popIn 0.5s 1.1s forwards; }
+
+.comp-label {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 2.5px;
+  font-size: clamp(0.7rem, 0.85vw, 0.85rem);
+  margin-bottom: 10px;
+  opacity: 0.8;
+}
+
+.comp-side.left .comp-label { color: #ff8080; }
+.comp-side.right .comp-label { color: var(--verde-claro); }
+
+.comp-title {
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.comp-list { list-style: none; }
+
+.comp-list li {
+  padding: 6px 0 6px 22px;
+  position: relative;
+  font-size: clamp(0.78rem, 0.95vw, 0.9rem);
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.45;
+}
+
+.comp-list li::before {
+  position: absolute; left: 0; font-weight: 700;
+}
+
+.comp-side.left .comp-list li::before { content: '✕'; color: #ff6060; }
+.comp-side.right .comp-list li::before { content: '✓'; color: var(--verde-claro); }
+
+/* ============ PILLAR LIST ============ */
+.pillar-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.2vh, 14px);
+  margin-top: clamp(10px, 1.5vh, 18px);
+}
+
+.pillar {
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  gap: 18px;
+  align-items: center;
+  padding: clamp(10px, 1.5vh, 14px) clamp(14px, 2vw, 18px);
+  background: linear-gradient(135deg, rgba(0, 156, 59, 0.08), rgba(0, 60, 47, 0.15));
+  border-radius: 12px;
+  border-left: 3px solid var(--amarelo);
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: all 0.3s ease;
+}
+
+.pillar:hover {
+  background: linear-gradient(135deg, rgba(0, 156, 59, 0.18), rgba(0, 60, 47, 0.25));
+  transform: translateX(0) translateY(-2px);
+}
+
+.slide.active .pillar { animation: slideInLeft 0.6s forwards; }
+.slide.active .pillar:nth-child(1) { animation-delay: 0.8s; }
+.slide.active .pillar:nth-child(2) { animation-delay: 0.95s; }
+.slide.active .pillar:nth-child(3) { animation-delay: 1.1s; }
+.slide.active .pillar:nth-child(4) { animation-delay: 1.25s; }
+
+.pillar-num {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  color: var(--amarelo);
+  text-align: center;
+  line-height: 1;
+}
+
+.pillar-content h4 {
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  color: var(--branco);
+  margin-bottom: 3px;
+  font-weight: 700;
+}
+
+.pillar-content p {
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.5;
+  font-size: clamp(0.78rem, 0.92vw, 0.88rem);
+}
+
+/* ============ FINAL ============ */
+.s-final .bg-base {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(0, 156, 59, 0.4) 0%, transparent 70%),
+    linear-gradient(135deg, #001f17 0%, #003c2f 100%);
+}
+
+.final-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(15px, 2.5vh, 25px);
+}
+
+.final-mark {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 6px;
+  color: var(--amarelo);
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  opacity: 0;
+}
+
+.s-final.active .final-mark { animation: fadeIn 0.8s 0.3s forwards; }
+
+.final-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 6.5vw, 5rem);
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(135deg, #fff 0%, #ffdf00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0;
+}
+
+.s-final.active .final-title { animation: titleReveal 1.2s 0.6s forwards; }
+
+.final-subtitle {
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 300;
+  opacity: 0;
+}
+
+.s-final.active .final-subtitle { animation: fadeInUp 0.8s 1.2s forwards; }
+
+.final-credit {
+  display: inline-block;
+  padding: clamp(12px, 1.8vh, 16px) clamp(20px, 3.5vw, 35px);
+  border: 1px solid rgba(255, 223, 0, 0.3);
+  border-radius: 50px;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+}
+
+.s-final.active .final-credit { animation: fadeInUp 0.8s 1.5s forwards; }
+
+.final-credit p {
+  color: var(--amarelo);
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 2.5px;
+  font-size: clamp(0.78rem, 0.95vw, 0.92rem);
+}
+
+/* ============ ANIMATIONS ============ */
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes scaleIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+@keyframes popIn { 0% { opacity: 0; transform: scale(0.5); } 70% { transform: scale(1.05); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes titleReveal {
+  from { opacity: 0; transform: translateY(40px) scale(1.1); filter: blur(20px); letter-spacing: 20px; }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); letter-spacing: normal; }
+}
+
+.slide.active .slide-title {
+  animation: titleReveal 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ============ HINT ============ */
+.hint {
+  position: fixed;
+  bottom: 75px;
+  right: 15px;
+  color: rgba(255, 223, 0, 0.35);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  z-index: 100;
+  text-align: right;
+  pointer-events: none;
+}
+
+.hint kbd {
+  background: rgba(255, 223, 0, 0.08);
+  border: 1px solid rgba(255, 223, 0, 0.25);
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin: 0 1px;
+  font-family: monospace;
+  font-size: 0.7rem;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1100px) {
+  .timeline-horiz { flex-wrap: wrap; gap: 20px; }
+  .timeline-line-container { display: none; }
+  .tl-item { flex: 0 0 30%; }
+}
+
+@media (max-width: 800px) {
+  .cards-3, .cards-4 { grid-template-columns: repeat(2, 1fr); }
+  .cards-2 { grid-template-columns: 1fr; }
+  .two-col { grid-template-columns: 1fr; gap: 20px; }
+  .col-svg { max-height: 30vh; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .comparison { grid-template-columns: 1fr; }
+  .comp-side.left, .comp-side.right { transform: translateY(0) !important; }
+  .comp-vs { padding: 5px 0; }
+  .tl-item { flex: 0 0 45%; }
+  .slide-number { font-size: 5rem; opacity: 0.5; }
+}
+
+/* ============ PREMIUM PHOTOS ============ */
+.premium-photo {
+  position: absolute;
+  bottom: 0;
+  z-index: 1; /* Abaixo do texto, acima do bg */
+  opacity: 0;
+  object-fit: contain;
+  object-position: bottom;
+  pointer-events: none;
+  filter: 
+    drop-shadow(0 20px 50px rgba(0, 0, 0, 0.9))
+    drop-shadow(0 0 30px rgba(255, 223, 0, 0.2));
+  -webkit-mask-image: radial-gradient(ellipse at center bottom, black 45%, transparent 98%);
+  mask-image: radial-gradient(ellipse at center bottom, black 45%, transparent 98%);
+}
+
+.slide.active .premium-photo {
+  animation: photo-reveal 1.5s 0.3s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes photo-reveal {
+  0% { opacity: 0; transform: translateY(50px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Capa */
+.s-capa .premium-photo {
+  left: 50%;
+  transform: translateX(-50%);
+  height: 95vh;
+}
+.s-capa.active .premium-photo {
+  animation: photo-reveal-capa 2s 0.5s ease-out forwards;
+}
+@keyframes photo-reveal-capa {
+  0% { opacity: 0; transform: translate(-50%, 50px); }
+  100% { opacity: 0.8; transform: translate(-50%, 0); }
+}
+
+/* Auge / Trajetória */
+.slide[data-slide="5"] .premium-photo {
+  left: 5%;
+  height: 85vh;
+}
+
+/* Identidade / Racismo */
+.slide[data-slide="11"] .premium-photo {
+  right: 5%;
+  height: 80vh;
+}
+
+/* Final */
+.s-final .premium-photo {
+  left: 50%;
+  transform: translateX(-50%);
+  height: 95vh;
+}
+.s-final.active .premium-photo {
+  animation: photo-reveal-final 2s 0.5s ease-out forwards;
+}
+@keyframes photo-reveal-final {
+  0% { opacity: 0; transform: translate(-50%, 50px); }
+  100% { opacity: 0.25; transform: translate(-50%, 0); }
+}
+
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<div class="deck" id="deck">
+
+  <!-- ============ SLIDE 1 - CAPA ============ -->
+  <section class="slide s-capa active" data-slide="1">
+    <div class="bg-base"></div>
+    <div class="particles" id="particles1"></div>
+    <div class="ring ring-1"></div>
+    <div class="ring ring-2"></div>
+    <div class="ring ring-3"></div>
+
+    <!-- FOTO PREMIUM RECORTADA -->
+    <img src="FOTO_1.png" alt="Daiane dos Santos" class="premium-photo">
+
+    <div class="slide-inner">
+      <div class="capa-content">
+        <div class="capa-tag">PSICOLOGIA DO ESPORTE</div>
+
+        <h1 class="capa-title">Daiane<br>dos Santos</h1>
+        <p class="capa-subtitle">Perfil Psicológico de uma Campeã Mundial</p>
+
+        <div class="capa-meta">
+          <div class="meta-item"><div class="meta-label">ATLETA</div><div class="meta-value">Ginástica Artística</div></div>
+          <div class="meta-item"><div class="meta-label">PERÍODO</div><div class="meta-value">1995 — 2012</div></div>
+          <div class="meta-item"><div class="meta-label">FOCO</div><div class="meta-value">Vida Esportiva</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 2 - QUEM É ============ -->
+  <section class="slide" data-slide="2">
+    <div class="bg-base"></div>
+    <div class="deco-circle deco-1"></div>
+    <div class="deco-circle deco-2"></div>
+
+    <div class="slide-inner">
+      <div class="slide-number">01</div>
+      <div class="slide-eyebrow">INTRODUÇÃO</div>
+      <h2 class="slide-title">Quem é <span class="accent">Daiane</span> dos Santos?</h2>
+      <p class="lead">
+        Nascida em <strong>10 de fevereiro de 1983</strong>, em Porto Alegre (RS), Daiane dos Santos é a
+        <strong>primeira ginasta brasileira</strong> a conquistar o ouro em um Campeonato Mundial.
+        Filha de empregada doméstica, criada na periferia gaúcha, rompeu barreiras de classe,
+        raça e gênero em uma modalidade historicamente elitizada.
+      </p>
+
+      <div class="cards-grid cards-3">
+        <div class="card">
+          <div class="card-icon">🥇</div>
+          <h3 class="card-title">Pioneirismo</h3>
+          <p class="card-text">Primeira brasileira campeã mundial de ginástica artística (Anaheim, 2003).</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌟</div>
+          <h3 class="card-title">Legado Técnico</h3>
+          <p class="card-text">Dois movimentos batizados com seu nome no Código de Pontos da FIG.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🏅</div>
+          <h3 class="card-title">3 Olimpíadas</h3>
+          <p class="card-text">Atenas 2004, Pequim 2008 e Londres 2012 — três ciclos olímpicos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 3 - INFÂNCIA ============ -->
+  <section class="slide" data-slide="3">
+    <div class="bg-base"></div>
+    <div class="deco-circle deco-1"></div>
+
+    <div class="slide-inner">
+      <div class="slide-number">02</div>
+      <div class="slide-eyebrow">CONTEXTO PSICOSSOCIAL</div>
+      <h2 class="slide-title">A <span class="accent">infância</span> como matriz da resiliência</h2>
+
+      <div class="two-col">
+        <div>
+          <p class="lead">
+            Daiane cresceu em ambiente de <strong>vulnerabilidade socioeconômica</strong> na periferia
+            de Porto Alegre. Esse contexto formou estruturas psicológicas fundamentais para
+            sua trajetória de alta performance.
+          </p>
+
+          <div class="pillar-list">
+            <div class="pillar">
+              <div class="pillar-num">01</div>
+              <div class="pillar-content">
+                <h4>Tolerância à frustração</h4>
+                <p>Privações precoces desenvolvem capacidade adaptativa diante da escassez.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">02</div>
+              <div class="pillar-content">
+                <h4>Vínculo materno protetor</h4>
+                <p>Apoio incondicional da mãe — fator de proteção essencial na teoria do apego.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">03</div>
+              <div class="pillar-content">
+                <h4>Senso de propósito</h4>
+                <p>O esporte como projeto de vida e meio de transformação social.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SVG: Retrato estilizado ANIMADO -->
+        <div class="col-svg">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 600">
+            <defs>
+              <linearGradient id="ret_body" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#2ecc71"/>
+                <stop offset="100%" stop-color="#003c2f"/>
+              </linearGradient>
+              <linearGradient id="ret_gold" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffdf00"/>
+                <stop offset="100%" stop-color="#ff9500"/>
+              </linearGradient>
+              <radialGradient id="ret_light" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#ffdf00" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Halo pulsante -->
+            <circle cx="250" cy="240" r="200" fill="url(#ret_light)">
+              <animate attributeName="r" values="180;220;180" dur="4s" repeatCount="indefinite"/>
+            </circle>
+
+            <!-- Anel girando -->
+            <circle cx="250" cy="280" r="180" fill="none" stroke="url(#ret_gold)" stroke-width="2" opacity="0.4" stroke-dasharray="5,3">
+              <animateTransform attributeName="transform" type="rotate" from="0 250 280" to="360 250 280" dur="20s" repeatCount="indefinite"/>
+            </circle>
+
+            <!-- Tronco/ombros -->
+            <path d="M 80,580 Q 100,420 180,400 L 320,400 Q 400,420 420,580 Z" fill="url(#ret_body)" opacity="0.9"/>
+            <!-- Pescoço -->
+            <rect x="220" y="350" width="60" height="80" fill="#7a4a30"/>
+
+            <!-- Cabeça inteira (com pequena oscilação tipo respiração) -->
+            <g>
+              <animateTransform attributeName="transform" type="translate" values="0,0; 0,-3; 0,0" dur="3s" repeatCount="indefinite"/>
+
+              <!-- Cabeça -->
+              <ellipse cx="250" cy="280" rx="80" ry="100" fill="#7a4a30"/>
+              <!-- Cabelo cacheado -->
+              <path d="M 175,240 Q 165,180 200,150 Q 230,120 250,125 Q 270,120 300,150 Q 335,180 325,240 Q 320,210 290,200 Q 270,195 250,200 Q 230,195 210,200 Q 180,210 175,240 Z" fill="#1a0e08"/>
+              <ellipse cx="250" cy="170" rx="70" ry="40" fill="#2a1810"/>
+              <ellipse cx="220" cy="160" rx="20" ry="15" fill="#1a0e08"/>
+              <ellipse cx="280" cy="160" rx="20" ry="15" fill="#1a0e08"/>
+              <ellipse cx="250" cy="150" rx="25" ry="18" fill="#1a0e08"/>
+              <!-- Sobrancelhas -->
+              <path d="M 215,270 Q 230,265 245,272" stroke="#1a0e08" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M 255,272 Q 270,265 285,270" stroke="#1a0e08" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+              <!-- Olhos PISCANDO -->
+              <ellipse cx="225" cy="285" rx="8" ry="4" fill="#fff">
+                <animate attributeName="ry" values="4;0.5;4;4;4" keyTimes="0;0.05;0.1;0.95;1" dur="4s" repeatCount="indefinite"/>
+              </ellipse>
+              <ellipse cx="275" cy="285" rx="8" ry="4" fill="#fff">
+                <animate attributeName="ry" values="4;0.5;4;4;4" keyTimes="0;0.05;0.1;0.95;1" dur="4s" repeatCount="indefinite"/>
+              </ellipse>
+              <circle cx="225" cy="285" r="3" fill="#3a2515"/>
+              <circle cx="275" cy="285" r="3" fill="#3a2515"/>
+
+              <!-- Nariz -->
+              <path d="M 250,295 Q 245,310 248,320 Q 250,322 252,320 Q 255,310 250,295" fill="#5a3825" opacity="0.5"/>
+              <!-- Boca -->
+              <path d="M 230,335 Q 250,348 270,335 Q 250,340 230,335 Z" fill="#7a3a2a"/>
+              <path d="M 230,335 Q 250,345 270,335" stroke="#3a2515" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+              <!-- Brincos balançando -->
+              <circle cx="170" cy="305" r="4" fill="#ffdf00">
+                <animate attributeName="cy" values="305;310;305" dur="3s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="330" cy="305" r="4" fill="#ffdf00">
+                <animate attributeName="cy" values="305;310;305" dur="3s" repeatCount="indefinite"/>
+              </circle>
+            </g>
+
+            <!-- Medalha BRILHANDO -->
+            <g transform="translate(250, 480)">
+              <circle r="35" fill="url(#ret_gold)" stroke="#ff9500" stroke-width="2">
+                <animate attributeName="r" values="33;37;33" dur="2s" repeatCount="indefinite"/>
+              </circle>
+              <text x="0" y="10" text-anchor="middle" font-family="serif" font-size="32" font-weight="900" fill="#003c2f">★</text>
+              <rect x="-30" y="-35" width="60" height="8" fill="#009c3b"/>
+              <rect x="-30" y="-43" width="60" height="8" fill="#ffdf00"/>
+
+              <!-- Reflexo de luz girando na medalha -->
+              <circle r="35" fill="none" stroke="#fff" stroke-width="2" opacity="0.6" stroke-dasharray="20 200">
+                <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="3s" repeatCount="indefinite"/>
+              </circle>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 4 - INÍCIO TARDIO ============ -->
+  <section class="slide" data-slide="4">
+    <div class="bg-base"></div>
+    <div class="deco-circle deco-2"></div>
+
+    <div class="slide-inner">
+      <div class="slide-number">03</div>
+      <div class="slide-eyebrow">DESCOBERTA TARDIA</div>
+      <h2 class="slide-title">Aos <span class="accent">11 anos</span>, contra todas as <span class="green">regras</span></h2>
+      <p class="lead">
+        Enquanto a maioria das ginastas de elite começa entre 4 e 6 anos, Daiane foi descoberta
+        em um parquinho aos 11. O início tardio impôs desafios cognitivos e emocionais únicos —
+        e revelou características psicológicas excepcionais.
+      </p>
+
+      <div class="stats-row">
+        <div class="stat"><div class="stat-number">11</div><div class="stat-label">Anos ao iniciar</div></div>
+        <div class="stat"><div class="stat-number">13</div><div class="stat-label">Anos na seleção</div></div>
+        <div class="stat"><div class="stat-number">1,47m</div><div class="stat-label">Estatura</div></div>
+        <div class="stat"><div class="stat-number">2x</div><div class="stat-label">Potência média</div></div>
+      </div>
+
+      <div class="concept-box">
+        <div class="concept-label">PERFIL PSICOLÓGICO IDENTIFICADO</div>
+        <p class="concept-text">
+          Alta capacidade de aprendizagem motora, autodeterminação intrínseca e senso de
+          urgência adaptativo — precisava recuperar tempo sem comprometer a técnica.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 5 - TIMELINE COM LINHA ANIMADA ============ -->
+  <section class="slide" data-slide="5">
+    <div class="bg-base"></div>
+    <div class="deco-circle deco-1"></div>
+
+    <img src="FOTO%2002%20,.png" alt="Daiane dos Santos" class="premium-photo">
+
+    <div class="slide-inner">
+      <div class="slide-number">04</div>
+      <div class="slide-eyebrow">TRAJETÓRIA</div>
+      <h2 class="slide-title">Linha do tempo de uma <span class="accent">campeã</span></h2>
+      <p class="lead">
+        Da descoberta no parquinho ao último salto olímpico — 18 anos de uma das
+        carreiras mais marcantes da ginástica brasileira.
+      </p>
+
+      <div class="timeline-wrap">
+        <div class="timeline-line-container">
+          <div class="timeline-track"></div>
+          <div class="timeline-fill"></div>
+          <div class="timeline-runner"></div>
+        </div>
+
+        <div class="timeline-horiz">
+          <div class="tl-item">
+            <div class="tl-dot">94</div>
+            <div class="tl-title">Início</div>
+            <div class="tl-text">Descoberta aos 11 anos em parquinho.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">99</div>
+            <div class="tl-title">Pan Winnipeg</div>
+            <div class="tl-text">Prata no salto e bronze por equipes.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">03</div>
+            <div class="tl-title">Ouro Mundial</div>
+            <div class="tl-text">Anaheim — cria o "Dos Santos I".</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">04</div>
+            <div class="tl-title">Atenas</div>
+            <div class="tl-text">5º lugar no solo. Executa Dos Santos II.</div>
+          </div>
+          <div class="tl-item negative">
+            <div class="tl-dot">08</div>
+            <div class="tl-title">Pequim/Doping</div>
+            <div class="tl-text">Olimpíada e episódio do doping.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">12</div>
+            <div class="tl-title">Londres</div>
+            <div class="tl-text">Aposentadoria após 11 cirurgias.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 6 - PILARES POSITIVOS ============ -->
+  <section class="slide" data-slide="6">
+    <div class="bg-base"></div>
+    <div class="deco-circle deco-2"></div>
+
+    <div class="slide-inner">
+      <div class="slide-number">05</div>
+      <div class="slide-eyebrow">RECURSOS PSICOLÓGICOS</div>
+      <h2 class="slide-title">Os <span class="accent">6 pilares</span> da mente de Daiane</h2>
+
+      <div class="cards-grid cards-3">
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3 class="card-title">Autoeficácia</h3>
+          <p class="card-text">Crença robusta na própria capacidade. Conceito-chave de Albert Bandura na psicologia esportiva.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">Resiliência</h3>
+          <p class="card-text">Capacidade de retornar a níveis ótimos após adversidades — demonstrada em 11 cirurgias.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔥</div>
+          <h3 class="card-title">Motivação Intrínseca</h3>
+          <p class="card-text">Engajamento pelo prazer e significado da prática (Teoria da Autodeterminação).</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🧠</div>
+          <h3 class="card-title">Foco Atencional</h3>
+          <p class="card-text">Atenção concentrada sob alta pressão — fundamental para acrobacias inéditas.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌊</div>
+          <h3 class="card-title">Estado de Flow</h3>
+          <p class="card-text">Imersão total. O "Brasileirinho" de Anaheim é flow clássico (Csikszentmihalyi).</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💎</div>
+          <h3 class="card-title">Mindset de Crescimento</h3>
+          <p class="card-text">Habilidades como desenvolvíveis — conceito de Carol Dweck que sustenta evolução tardia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 7 - SALTO ICÔNICO / LESÃO ============ -->
+  <section class="slide s-injury-anim" data-slide="7">
+    <div class="bg-base"></div>
+    <div class="flash-overlay"></div>
+    <div class="impact-wave"></div>
+    <div class="deco-circle deco-1"></div>
+
+    <div class="slide-inner">
+      <div class="slide-number">06</div>
+      <div class="slide-eyebrow">MOMENTO-CHAVE</div>
+      <h2 class="slide-title">A <span class="accent">adversidade</span> que virou inovação</h2>
+
+      <div class="two-col">
+        <!-- SVG: Narrativa da Lesão -->
+        <div class="col-svg">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 700">
+            <defs>
+              <linearGradient id="lesao_body" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#2ecc71">
+                  <animate attributeName="stop-color" values="#2ecc71; #2ecc71; #e74c3c; #e74c3c" keyTimes="0; 0.45; 0.46; 1" dur="10s" repeatCount="indefinite" />
+                </stop>
+                <stop offset="100%" stop-color="#003c2f">
+                  <animate attributeName="stop-color" values="#003c2f; #003c2f; #3d0a06; #3d0a06" keyTimes="0; 0.45; 0.46; 1" dur="10s" repeatCount="indefinite" />
+                </stop>
+              </linearGradient>
+            </defs>
+
+            <!-- Aura do cenário que muda de cor -->
+            <circle cx="250" cy="350" r="220" opacity="0.1">
+              <animate attributeName="fill" values="#ffdf00; #ffdf00; #ff0000; #ff0000" keyTimes="0; 0.45; 0.46; 1" dur="10s" repeatCount="indefinite" />
+            </circle>
+
+            <g>
+              <!-- ROTAÇÃO + QUEDA -->
+              <animateTransform attributeName="transform" type="translate"
+                values="250,400; 250,150; 250,550; 250,580; 250,580"
+                keyTimes="0; 0.3; 0.46; 0.48; 1"
+                dur="10s" repeatCount="indefinite" />
+
+              <g>
+                 <!-- GIRO ACROBÁTICO que PARA no impacto -->
+                 <animateTransform attributeName="transform" type="rotate"
+                   values="0; 720; 800; 800; 800"
+                   keyTimes="0; 0.3; 0.46; 0.48; 1"
+                   dur="10s" repeatCount="indefinite" />
+
+                 <!-- Corpo -->
+                 <g fill="url(#lesao_body)">
+                    <ellipse cx="0" cy="0" rx="20" ry="50">
+                      <animate attributeName="ry" values="50;30;50;60;60" keyTimes="0;0.3;0.46;0.48;1" dur="10s" repeatCount="indefinite" />
+                    </ellipse>
+                    <circle cx="0" cy="60" r="18" fill="#7a4a30">
+                      <animate attributeName="cy" values="60;45;65;65;65" keyTimes="0;0.3;0.46;0.48;1" dur="10s" repeatCount="indefinite" />
+                    </circle>
+                 </g>
+
+                 <!-- Membros -->
+                 <g stroke="url(#lesao_body)" stroke-width="12" stroke-linecap="round" fill="none">
+                    <!-- Pernas -->
+                    <path d="M -8,-40 L -25,-120">
+                       <animate attributeName="d"
+                         values="M -8,-40 L -25,-120; M -8,-40 L -40,-10; M -8,-40 L -60,20; M -8,-40 L -60,20"
+                         keyTimes="0; 0.3; 0.46; 1" dur="10s" repeatCount="indefinite" />
+                    </path>
+                    <path d="M 8,-40 L 25,-120">
+                       <animate attributeName="d"
+                         values="M 8,-40 L 25,-120; M 8,-40 L 40,-10; M 8,-40 L 10,20; M 8,-40 L 10,20"
+                         keyTimes="0; 0.3; 0.46; 1" dur="10s" repeatCount="indefinite" />
+                    </path>
+                    <!-- Braços -->
+                    <path d="M -20,10 L -80,40">
+                       <animate attributeName="d"
+                         values="M -20,10 L -80,40; M -20,10 L -10,30; M -20,10 L -70,20; M -20,10 L -70,20"
+                         keyTimes="0; 0.3; 0.46; 1" dur="10s" repeatCount="indefinite" />
+                    </path>
+                    <path d="M 20,10 L 80,40">
+                       <animate attributeName="d"
+                         values="M 20,10 L 80,40; M 20,10 L 10,30; M 20,10 L 70,50; M 20,10 L 70,50"
+                         keyTimes="0; 0.3; 0.46; 1" dur="10s" repeatCount="indefinite" />
+                    </path>
+                 </g>
+              </g>
+            </g>
+
+            <!-- Sombra no chão que muda de cor -->
+            <ellipse cx="250" cy="620" rx="100" ry="15" opacity="0.3">
+               <animate attributeName="fill" values="#000; #000; #f00; #f00" keyTimes="0; 0.45; 0.46; 1" dur="10s" repeatCount="indefinite" />
+               <animate attributeName="rx" values="100; 120; 100; 100" keyTimes="0; 0.45; 0.46; 1" dur="10s" repeatCount="indefinite" />
+            </ellipse>
+          </svg>
+        </div>
+
+        <div>
+          <p class="lead">
+            Dois meses antes do Mundial de 2003, Daiane <strong>lesionou o joelho</strong>.
+            A acrobacia que ensaiava precisava de flexão profunda. Junto com o técnico
+            <strong>Oleg Ostapenko</strong>, criou o <strong>"Dos Santos I"</strong> —
+            duplo twist carpado, movimento inédito que rendeu o ouro mundial.
+          </p>
+
+          <div class="concept-box">
+            <div class="concept-label">RESIGNIFICAÇÃO</div>
+            <p class="quote-text">Ousadia nasce nos momentos de adversidade.</p>
+            <p class="quote-author">— DAIANE DOS SANTOS</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 8 - LADO NEGATIVO: PRESSÃO ============ -->
+  <section class="slide s-somber s-pressure-anim" data-slide="8">
+    <div class="bg-base"></div>
+    <div class="mist-container"><div class="mist"></div></div>
+    <div class="deco-circle deco-2" style="opacity: 0.3; background: radial-gradient(circle, var(--somber-accent), transparent 70%);"></div>
+
+    <div class="slide-inner">
+      <div class="slide-number">07</div>
+      <div class="slide-eyebrow">DESAFIOS PSICOLÓGICOS</div>
+      <h2 class="slide-title">O <span class="red">peso invisível</span> de uma nação</h2>
+      <p class="lead">
+        Após o ouro de 2003, Daiane passou a carregar a expectativa de medalha olímpica
+        de um país inteiro. Três principais fontes de estresse psicológico em atletas de elite:
+      </p>
+
+      <!-- Animação Premium: O Peso da Nação -->
+      <div class="pressure-container">
+        
+        <!-- Partículas subindo (conexões simuladas dos cards) -->
+        <div class="p-line p-line-1"></div>
+        <div class="p-line p-line-2"></div>
+        <div class="p-line p-line-3"></div>
+
+        <!-- Aura de pressão dramática -->
+        <div class="pressure-aura"></div>
+        
+        <!-- Atleta vetorizado (Estilo Neon/Wireframe sofisticado) -->
+        <svg class="athlete-silhouette" viewBox="0 0 100 120">
+           <defs>
+             <linearGradient id="athlete-neon" x1="0%" y1="0%" x2="0%" y2="100%">
+               <stop offset="0%" stop-color="#ffdf00" />
+               <stop offset="40%" stop-color="#e74c3c" />
+               <stop offset="100%" stop-color="#631c15" />
+             </linearGradient>
+             <filter id="neon-glow" x="-20%" y="-20%" width="140%" height="140%">
+               <feGaussianBlur stdDeviation="2" result="blur" />
+               <feMerge>
+                 <feMergeNode in="blur" />
+                 <feMergeNode in="SourceGraphic" />
+               </feMerge>
+             </filter>
+           </defs>
+
+           <g fill="none" stroke="url(#athlete-neon)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#neon-glow)">
+             <!-- Respiração / Esforço sutil -->
+             <animateTransform attributeName="transform" type="translate" values="0,0; 0,2; 0,0" dur="3s" repeatCount="indefinite" />
+             
+             <!-- Cabeça curvada -->
+             <circle cx="50" cy="25" r="7" fill="#1a0a0a" stroke-width="1.5" />
+             
+             <!-- Coluna arcada suportando o peso -->
+             <path d="M 50,32 C 65,35 72,55 65,75 C 60,90 52,100 48,100" />
+             
+             <!-- Perna ajoelhada (resistência) -->
+             <path d="M 65,75 C 55,90 35,95 25,100 L 40,100" />
+             
+             <!-- Braços estendidos em tensão -->
+             <path d="M 54,34 C 40,40 30,55 35,70 C 38,80 45,80 50,85" />
+           </g>
+        </svg>
+      </div>
+
+      <div class="cards-grid cards-3">
+        <div class="card negative">
+          <div class="card-icon">📺</div>
+          <h3 class="card-title">Pressão Midiática</h3>
+          <p class="card-text">Cobertura constante e cobrança por resultados. Risco de burnout, ansiedade competitiva e queda de autoestima.</p>
+        </div>
+        <div class="card negative">
+          <div class="card-icon">⚖️</div>
+          <h3 class="card-title">Cobrança Externa</h3>
+          <p class="card-text">Expectativa social mina motivação intrínseca, gerando fenômeno de "choking" — paralisia em alta competição.</p>
+        </div>
+        <div class="card negative">
+          <div class="card-icon">🩹</div>
+          <h3 class="card-title">Lesões Recorrentes</h3>
+          <p class="card-text">11 cirurgias na carreira. Cada lesão é desafio de retorno e medo de reincidência — dor crônica.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 9 - NOVO: IMPACTOS NEGATIVOS PROFUNDOS ============ -->
+  <section class="slide s-somber" data-slide="9">
+    <div class="bg-base"></div>
+    <div class="mist-container"><div class="mist"></div></div>
+    <div class="deco-circle deco-1" style="opacity: 0.2; background: radial-gradient(circle, var(--somber-accent), transparent 70%);"></div>
+
+    <div class="slide-inner">
+      <div class="slide-number">08</div>
+      <div class="slide-eyebrow">FERIDAS INVISÍVEIS</div>
+      <h2 class="slide-title">Os <span class="red">custos psicológicos</span> da glória</h2>
+      <p class="lead">
+        A psicologia do esporte reconhece que a alta performance tem preço emocional.
+        Daiane viveu na pele os <strong>impactos sombrios</strong> que raramente aparecem
+        nas medalhas e manchetes.
+      </p>
+
+      <div class="stats-row">
+        <div class="stat negative">
+          <div class="stat-number">11</div>
+          <div class="stat-label">Cirurgias na carreira</div>
+        </div>
+        <div class="stat negative">
+          <div class="stat-number">2</div>
+          <div class="stat-label">Anos suspensa por doping</div>
+        </div>
+        <div class="stat negative">
+          <div class="stat-number">5º</div>
+          <div class="stat-label">Atenas — frustração olímpica</div>
+        </div>
+        <div class="stat negative">
+          <div class="stat-number">0</div>
+          <div class="stat-label">Medalhas olímpicas</div>
+        </div>
+      </div>
+
+      <div class="cards-grid cards-2">
+        <div class="card negative">
+          <div class="card-icon">😰</div>
+          <h3 class="card-title">Ansiedade & Insônia</h3>
+          <p class="card-text">Em entrevistas, Daiane relatou crises de ansiedade pré-competitiva, dificuldades de sono e sensação de impotência diante da pressão pelo "ouro olímpico" que nunca veio.</p>
+        </div>
+        <div class="card negative">
+          <div class="card-icon">💔</div>
+          <h3 class="card-title">Crise de Identidade</h3>
+          <p class="card-text">A frustração de Atenas (5º lugar como favorita) e o doping de 2009 abalaram profundamente sua identidade atlética. Período marcado por isolamento e reavaliação de propósito.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 10 - DOPING ============ -->
+  <section class="slide" data-slide="10">
+    <div class="bg-base"></div>
+    <div class="deco-circle deco-2"></div>
+
+    <div class="slide-inner">
+      <div class="slide-number">09</div>
+      <div class="slide-eyebrow">CRISE E IDENTIDADE</div>
+      <h2 class="slide-title">2009: o capítulo mais <span class="red">doloroso</span></h2>
+      <p class="lead">
+        Em recuperação de osteotomia após Pequim, Daiane foi flagrada com <strong>furosemida</strong>
+        — substância presente em tratamento estético. Mesmo afastada das competições,
+        sofreu suspensão e exposição pública.
+      </p>
+
+      <div class="comparison">
+        <div class="comp-side left">
+          <div class="comp-label">IMPACTO PSICOLÓGICO</div>
+          <h3 class="comp-title">O que foi abalado</h3>
+          <ul class="comp-list">
+            <li>Identidade atlética construída por 15 anos</li>
+            <li>Sensação de injustiça e quebra de confiança</li>
+            <li>Reputação pública e relação com a mídia</li>
+            <li>Equilíbrio emocional em fase vulnerável</li>
+            <li>Sintomas depressivos e isolamento social</li>
+          </ul>
+        </div>
+
+        <div class="comp-vs">VS</div>
+
+        <div class="comp-side right">
+          <div class="comp-label">RESPOSTA RESILIENTE</div>
+          <h3 class="comp-title">O que sustentou</h3>
+          <ul class="comp-list">
+            <li>Suporte familiar e da equipe técnica</li>
+            <li>Senso de propósito além da medalha</li>
+            <li>Capacidade de ressignificação narrativa</li>
+            <li>Volta às competições em Londres 2012</li>
+            <li>Acompanhamento psicológico profissional</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 11 - RACISMO ============ -->
+  <section class="slide" data-slide="11">
+    <div class="bg-base"></div>
+    <div class="deco-circle deco-1"></div>
+
+    <img src="FOTO%2003%20..png" alt="Daiane dos Santos" class="premium-photo">
+
+    <div class="slide-inner">
+      <div class="slide-number">10</div>
+      <div class="slide-eyebrow">IDENTIDADE E REPRESENTATIVIDADE</div>
+      <h2 class="slide-title">Mulher <span class="green">negra</span> em esporte <span class="accent">elitizado</span></h2>
+
+      <div class="two-col">
+        <div>
+          <p class="lead">
+            Daiane enfrentou <strong>racismo estrutural</strong> em uma modalidade historicamente
+            associada a corpos brancos, magros e europeus. Esses fatores impactam diretamente
+            a construção da identidade atlética e o desempenho psicológico.
+          </p>
+
+          <div class="pillar-list">
+            <div class="pillar">
+              <div class="pillar-num">→</div>
+              <div class="pillar-content">
+                <h4>Estereótipos de gênero</h4>
+                <p>Ouvia que "ficaria com corpo de homem" praticando ginástica.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">→</div>
+              <div class="pillar-content">
+                <h4>Padrão estético excludente</h4>
+                <p>Modalidade privilegiava biotipo branco e magro — Daiane redefiniu padrões.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">→</div>
+              <div class="pillar-content">
+                <h4>Representatividade como missão</h4>
+                <p>Tornou-se referência para meninas negras em todo o Brasil.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SVG: Solo pose ANIMADA (alternando poses) -->
+        <div class="col-svg">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 700">
+            <defs>
+              <linearGradient id="solo_body" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffdf00"/>
+                <stop offset="50%" stop-color="#ffb800"/>
+                <stop offset="100%" stop-color="#009c3b"/>
+              </linearGradient>
+              <radialGradient id="solo_spot" cx="50%" cy="30%" r="60%">
+                <stop offset="0%" stop-color="#ffdf00" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <ellipse cx="200" cy="250" rx="200" ry="250" fill="url(#solo_spot)"/>
+
+            <!-- Sombra que pulsa -->
+            <ellipse cx="200" cy="640" rx="80" ry="10" fill="#000" opacity="0.4">
+              <animate attributeName="rx" values="80;60;80" dur="3s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.4;0.2;0.4" dur="3s" repeatCount="indefinite"/>
+            </ellipse>
+
+            <!-- Ginasta - corpo inteiro pulando levemente (efeito de salto leve) -->
+            <g>
+              <animateTransform attributeName="transform" type="translate" values="200,400; 200,380; 200,400" keyTimes="0;0.5;1" dur="3s" repeatCount="indefinite"/>
+
+              <g fill="url(#solo_body)">
+                <!-- Braço esquerdo - oscila pra cima e pra fora -->
+                <g>
+                  <animateTransform attributeName="transform" type="rotate" values="0;-15;0;15;0" keyTimes="0;0.25;0.5;0.75;1" dur="3s" repeatCount="indefinite"/>
+                  <path d="M -5,-100 Q -30,-180 -50,-260 Q -55,-275 -50,-280 Q -40,-282 -30,-275 Q -20,-200 5,-105 Z"/>
+                  <circle cx="-40" cy="-275" r="6" fill="#7a4a30"/>
+                </g>
+
+                <!-- Braço direito - oscila ao contrário -->
+                <g>
+                  <animateTransform attributeName="transform" type="rotate" values="0;15;0;-15;0" keyTimes="0;0.25;0.5;0.75;1" dur="3s" repeatCount="indefinite"/>
+                  <path d="M 5,-100 Q 30,-180 50,-260 Q 55,-275 50,-280 Q 40,-282 30,-275 Q 20,-200 -5,-105 Z"/>
+                  <circle cx="40" cy="-275" r="6" fill="#7a4a30"/>
+                </g>
+
+                <!-- Tronco -->
+                <ellipse cx="0" cy="-50" rx="22" ry="55"/>
+                <!-- Cabeça -->
+                <circle cx="0" cy="-115" r="20" fill="#7a4a30"/>
+                <!-- Cabelo -->
+                <path d="M -18,-130 Q 0,-145 18,-130 Q 20,-118 15,-105 Q 0,-100 -15,-105 Q -20,-118 -18,-130 Z" fill="#1a0e08"/>
+                <ellipse cx="0" cy="-138" rx="14" ry="10" fill="#1a0e08"/>
+                <!-- Sorriso -->
+                <path d="M -7,-110 Q 0,-105 7,-110" stroke="#3a2515" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <!-- Detalhes verde -->
+                <path d="M -20,-30 Q 0,-25 20,-30 L 18,-10 Q 0,-5 -18,-10 Z" fill="#003c2f" opacity="0.4"/>
+                <!-- Perna apoio -->
+                <path d="M -10,5 Q -15,80 -10,150 Q -8,200 -5,230 L 5,230 Q 8,200 6,150 Q 5,80 0,5 Z"/>
+                <ellipse cx="0" cy="235" rx="15" ry="6" fill="#fff"/>
+
+                <!-- Perna lateral estendida — VARIA o ângulo (de horizontal a alta) -->
+                <g>
+                  <animateTransform attributeName="transform" type="rotate" values="0;-20;0;-10;0" keyTimes="0;0.3;0.5;0.7;1" dur="3s" repeatCount="indefinite"/>
+                  <path d="M 8,5 Q 60,40 130,40 Q 145,42 145,50 Q 145,58 130,55 Q 70,65 -2,15 Z"/>
+                  <ellipse cx="138" cy="50" rx="10" ry="5" fill="#fff"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- Partículas que sobem -->
+            <g fill="#ffdf00" opacity="0.8">
+              <circle cx="60" cy="100" r="2">
+                <animate attributeName="cy" values="600;100" dur="4s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0;1;0" dur="4s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="340" cy="120" r="2.5">
+                <animate attributeName="cy" values="650;100" dur="5s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0;1;0" dur="5s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="80" cy="500" r="1.5">
+                <animate attributeName="cy" values="650;200" dur="3.5s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0;1;0" dur="3.5s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="320" cy="520" r="2">
+                <animate attributeName="cy" values="650;150" dur="4.5s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0;1;0" dur="4.5s" repeatCount="indefinite"/>
+              </circle>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 12 - FLOW ============ -->
+  <section class="slide" data-slide="12">
+    <div class="bg-base"></div>
+    <div class="deco-circle deco-2"></div>
+
+    <div class="slide-inner">
+      <div class="slide-number">11</div>
+      <div class="slide-eyebrow">CONCEITO TEÓRICO</div>
+      <h2 class="slide-title">"Brasileirinho" como estado de <span class="green">flow</span></h2>
+      <p class="lead">
+        A apresentação de solo com a música "Brasileirinho" tornou-se símbolo da ginástica brasileira.
+        Sob a ótica de <strong>Mihaly Csikszentmihalyi</strong>, é demonstração clássica do
+        estado de fluxo — imersão completa entre desafio e habilidade.
+      </p>
+
+      <div class="cards-grid cards-4">
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3 class="card-title">Foco Total</h3>
+          <p class="card-text">Atenção concentrada na execução, sem ruído mental.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚖️</div>
+          <h3 class="card-title">Desafio + Skill</h3>
+          <p class="card-text">Equilíbrio entre dificuldade e capacidade técnica.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⏱️</div>
+          <h3 class="card-title">Distorção Temporal</h3>
+          <p class="card-text">Percepção alterada do tempo na performance.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">😊</div>
+          <h3 class="card-title">Prazer Autotélico</h3>
+          <p class="card-text">A atividade como recompensa em si mesma.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 13 - BIG FIVE ============ -->
+  <section class="slide" data-slide="13">
+    <div class="bg-base"></div>
+    <div class="deco-circle deco-1"></div>
+
+    <div class="slide-inner">
+      <div class="slide-number">12</div>
+      <div class="slide-eyebrow">PERSONALIDADE ATLÉTICA</div>
+      <h2 class="slide-title">Traços <span class="accent">psicológicos</span> de uma campeã</h2>
+      <p class="lead">
+        Aplicando o modelo dos <strong>Cinco Grandes Fatores</strong> (Big Five) à trajetória de
+        Daiane, identificam-se padrões consistentes que se correlacionam com alta performance.
+      </p>
+
+      <div class="cards-grid cards-3">
+        <div class="card">
+          <div class="card-icon">🎨</div>
+          <h3 class="card-title">Abertura</h3>
+          <p class="card-text">ALTA — Disposição para criar movimentos inéditos e improvisar diante de lesões.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📋</div>
+          <h3 class="card-title">Conscienciosidade</h3>
+          <p class="card-text">ALTA — Disciplina e capacidade de manter rotinas exaustivas de treino.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💬</div>
+          <h3 class="card-title">Extroversão</h3>
+          <p class="card-text">MÉDIA-ALTA — Carisma de palco e comunicação que transcende o esporte.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🤝</div>
+          <h3 class="card-title">Amabilidade</h3>
+          <p class="card-text">ALTA — Cooperação com técnicos, acolhimento de novas atletas, ativismo social.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🧘‍♀️</div>
+          <h3 class="card-title">Estabilidade</h3>
+          <p class="card-text">ALTA — Controle emocional em alta pressão, com vulnerabilidades pontuais.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⭐</div>
+          <h3 class="card-title">Locus Interno</h3>
+          <p class="card-text">Atribui resultados a esforço próprio, não à sorte. Fator-chave em Rotter.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 14 - PÓS CARREIRA ============ -->
+  <section class="slide" data-slide="14">
+    <div class="bg-base"></div>
+    <div class="deco-circle deco-2"></div>
+
+    <div class="slide-inner">
+      <div class="slide-number">13</div>
+      <div class="slide-eyebrow">TRANSIÇÃO E PROPÓSITO</div>
+      <h2 class="slide-title">A <span class="accent">vida</span> depois do <span class="green">pódio</span></h2>
+      <p class="lead">
+        A aposentadoria esportiva é fase crítica em psicologia do esporte — frequentemente
+        associada a crises de identidade. Daiane construiu transição saudável transformando
+        sua vivência em <strong>propósito social</strong>.
+      </p>
+
+      <div class="stats-row">
+        <div class="stat"><div class="stat-number">250</div><div class="stat-label">Crianças no Projeto Brasileirinhos</div></div>
+        <div class="stat"><div class="stat-number">ONU</div><div class="stat-label">Embaixadora ONU Mulheres</div></div>
+        <div class="stat"><div class="stat-number">+1</div><div class="stat-label">Formação em Educação Física</div></div>
+        <div class="stat"><div class="stat-number">∞</div><div class="stat-label">Inspiração geracional</div></div>
+      </div>
+
+      <div class="quote-block">
+        <p class="quote-text">O esporte mudou a minha vida. Através dele, descobri que era muito boa em algo que eu não sabia.</p>
+        <p class="quote-author">— DAIANE DOS SANTOS</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 15 - SÍNTESE ============ -->
+  <section class="slide" data-slide="15">
+    <div class="bg-base"></div>
+    <div class="deco-circle deco-1"></div>
+
+    <div class="slide-inner">
+      <div class="slide-number">14</div>
+      <div class="slide-eyebrow">SÍNTESE</div>
+      <h2 class="slide-title">Perfil psicológico <span class="accent">consolidado</span></h2>
+
+      <div class="cards-grid cards-2">
+        <div class="card">
+          <div class="card-icon">💪</div>
+          <h3 class="card-title">Recursos Adaptativos</h3>
+          <p class="card-text">Resiliência clínica diante de 11 cirurgias, doping e pressão midiática. Capacidade de ressignificação ativa — transforma adversidade em inovação técnica.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3 class="card-title">Padrão Motivacional</h3>
+          <p class="card-text">Motivação predominantemente intrínseca, sustentada por senso profundo de propósito. Orientação para maestria explica longevidade em três ciclos olímpicos.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌐</div>
+          <h3 class="card-title">Identidade Multidimensional</h3>
+          <p class="card-text">Identidade atlética não-exclusiva — articula papéis de atleta, mulher negra, educadora e ativista. Fator de proteção na adaptação à aposentadoria.</p>
+        </div>
+        <div class="card negative">
+          <div class="card-icon">⚠️</div>
+          <h3 class="card-title">Vulnerabilidades</h3>
+          <p class="card-text">Sintomas ansiosos sob pressão midiática, crise pós-doping e dor crônica por lesões. Demonstra que excelência convive com fragilidade humana.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 16 - CONCLUSÃO ============ -->
+  <section class="slide s-somber" data-slide="16">
+    <div class="bg-base"></div>
+    <div class="mist-container"><div class="mist"></div></div>
+    <div class="deco-circle deco-2" style="opacity: 0.3;"></div>
+
+    <div class="slide-inner">
+      <div class="slide-number">15</div>
+      <div class="slide-eyebrow">CONCLUSÃO</div>
+      <h2 class="slide-title">O que <span class="accent">Daiane</span> ensina à psicologia do esporte</h2>
+
+      <p class="lead">
+        Daiane dos Santos representa um caso paradigmático para a psicologia do esporte
+        contemporânea. Sua trajetória demonstra que <strong>fatores psicológicos</strong> —
+        autoeficácia, resiliência, motivação intrínseca, capacidade de flow e identidade
+        multidimensional — podem compensar limitações estruturais e cronológicas, mas
+        também revela que <strong>a glória tem custos invisíveis</strong>.
+      </p>
+
+      <div class="concept-box s-red-glow">
+        <div class="concept-label">CONCLUSÃO ANALÍTICA</div>
+        <p class="concept-text">
+          A excelência esportiva não emerge apenas de talento físico precoce, mas de uma
+          arquitetura psicológica que integra propósito, autodeterminação, regulação
+          emocional e ressignificação ativa da adversidade — sem negar suas feridas.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 17 - FINAL ============ -->
+  <section class="slide s-final" data-slide="17">
+    <div class="bg-base"></div>
+    <div class="particles" id="particles2"></div>
+    <div class="ring ring-1"></div>
+    <div class="ring ring-2"></div>
+
+    <img src="foto%2004%20..png" alt="Daiane dos Santos" class="premium-photo">
+
+    <div class="slide-inner">
+      <div class="final-content">
+        <div class="final-mark">OBRIGADO</div>
+        <h1 class="final-title">Ousadia<br>nasce da<br>adversidade</h1>
+        <p class="final-subtitle">Daiane dos Santos · Campeã Mundial · 2003</p>
+        <div class="final-credit">
+          <p>PSICOLOGIA DO ESPORTE · UNINASSAU PARNAÍBA</p>
+        </div>
+      </div>
+
+      <div class="team-credits">
+        <span class="team-title">EQUIPE</span>
+        <ul class="team-list">
+          <li class="team-member">ANA CLAUDIA</li>
+          <li class="team-member">BENILSIA ARAUJO</li>
+          <li class="team-member">KARINE RIBEIRO</li>
+          <li class="team-member">LOURENA DANIELE</li>
+          <li class="team-member">MARCIA MIRANDA</li>
+          <li class="team-member">NICOLAS ESCORCIO</li>
+          <li class="team-member">STHEFANY VITORIA</li>
+          <li class="team-member">VITORIA ELLEN</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="hint">
+  <kbd>←</kbd><kbd>→</kbd> NAVEGAR · <kbd>F</kbd> TELA CHEIA
+</div>
+
+<div class="nav">
+  <button class="nav-btn" id="prev" aria-label="Anterior">‹</button>
+  <div class="counter"><span id="current">1</span>/<span id="total">17</span></div>
+  <button class="nav-btn" id="next" aria-label="Próximo">›</button>
+</div>
+
+<div class="cursor-follower" id="cursor"></div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const totalSlides = slides.length;
+let currentSlide = 0;
+
+document.getElementById('total').textContent = totalSlides;
+
+function goToSlide(index) {
+  if (index < 0 || index >= totalSlides) return;
+
+  slides.forEach((slide, i) => {
+    slide.classList.remove('active', 'prev');
+    if (i === index) {
+      slide.classList.add('active');
+      void slide.offsetWidth;
+    } else if (i < index) {
+      slide.classList.add('prev');
+    }
+  });
+
+  currentSlide = index;
+  document.getElementById('current').textContent = index + 1;
+  document.getElementById('progress').style.width = ((index + 1) / totalSlides * 100) + '%';
+
+  // Sincronizar SVGs com animações CSS forçando o tempo para 0s
+  const activeSlide = slides[index];
+  const svgs = activeSlide.querySelectorAll('svg');
+  svgs.forEach(svg => {
+    if (typeof svg.setCurrentTime === 'function') {
+      svg.setCurrentTime(0);
+    }
+  });
+}
+
+document.getElementById('next').addEventListener('click', () => goToSlide(Math.min(currentSlide + 1, totalSlides - 1)));
+document.getElementById('prev').addEventListener('click', () => goToSlide(Math.max(currentSlide - 1, 0)));
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+    e.preventDefault();
+    goToSlide(Math.min(currentSlide + 1, totalSlides - 1));
+  } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+    e.preventDefault();
+    goToSlide(Math.max(currentSlide - 1, 0));
+  } else if (e.key === 'f' || e.key === 'F') {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  } else if (e.key === 'Home') goToSlide(0);
+  else if (e.key === 'End') goToSlide(totalSlides - 1);
+  
+  // CONTROLE DE FOCO POR TECLADO (1-9)
+  if (e.key >= '1' && e.key <= '9') {
+    const index = parseInt(e.key) - 1;
+    const activeSlide = document.querySelector('.slide.active');
+    const items = activeSlide.querySelectorAll('.card, .concept-box, .pillar, .stat, .tl-item');
+    
+    // Limpar focos anteriores
+    document.querySelectorAll('.focused').forEach(el => el.classList.remove('focused'));
+    document.querySelectorAll('.has-focus').forEach(el => el.classList.remove('has-focus'));
+    
+    if (items[index]) {
+      items[index].classList.add('focused');
+      activeSlide.querySelector('.slide-inner').classList.add('has-focus');
+    }
+  } else if (e.key === '0' || e.key === 'Escape' || e.key === 'c' || e.key === 'C') {
+    document.querySelectorAll('.focused').forEach(el => el.classList.remove('focused'));
+    document.querySelectorAll('.has-focus').forEach(el => el.classList.remove('has-focus'));
+  }
+});
+
+// CURSOR MAGNÉTICO
+const cursor = document.getElementById('cursor');
+let mouseX = 0, mouseY = 0;
+let cursorX = 0, cursorY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+function animateCursor() {
+  let dx = mouseX - cursorX;
+  let dy = mouseY - cursorY;
+  cursorX += dx * 0.15;
+  cursorY += dy * 0.15;
+  cursor.style.transform = `translate3d(${cursorX - 10}px, ${cursorY - 10}px, 0)`;
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// PARALLAX MOUSE EFFECT
+document.addEventListener('mousemove', (e) => {
+  const x = (e.clientX / window.innerWidth) - 0.5;
+  const y = (e.clientY / window.innerHeight) - 0.5;
+  
+  const activeSlide = document.querySelector('.slide.active');
+  if (activeSlide) {
+    const images = activeSlide.querySelectorAll('.premium-photo, .col-svg, .deco-circle');
+    images.forEach(img => {
+      const speed = img.classList.contains('premium-photo') ? 30 : 60;
+      img.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+    });
+  }
+});
+
+document.getElementById('progress').style.width = (1 / totalSlides * 100) + '%';
+
+function createParticles(containerId, count) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 3 + 1; // Menores, como pó
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDelay = Math.random() * 8 + 's';
+    p.style.animationDuration = (Math.random() * 5 + 7) + 's';
+    p.style.opacity = Math.random() * 0.4 + 0.1;
+    // Cor de magnésio (branco/prata brilhante)
+    p.style.background = Math.random() > 0.5 ? '#ffffff' : '#e0e0e0';
+    p.style.boxShadow = '0 0 10px rgba(255, 255, 255, 0.5)';
+    container.appendChild(p);
+  }
+}
+createParticles('particles1', 35);
+createParticles('particles2', 35);
+
+let tStart = 0, tEnd = 0;
+document.addEventListener('touchstart', e => tStart = e.changedTouches[0].screenX, { passive: true });
+document.addEventListener('touchend', e => {
+  tEnd = e.changedTouches[0].screenX;
+  const diff = tStart - tEnd;
+  if (Math.abs(diff) > 50) {
+    if (diff > 0) goToSlide(Math.min(currentSlide + 1, totalSlides - 1));
+    else goToSlide(Math.max(currentSlide - 1, 0));
+  }
+}, { passive: true });
+
+function animateNumbers() {
+  document.querySelectorAll('.slide.active .stat-number').forEach(stat => {
+    const text = stat.dataset.value || stat.textContent;
+    if (!stat.dataset.value) stat.dataset.value = text;
+    if (/^\d+$/.test(text)) {
+      const final = parseInt(text);
+      let current = 0;
+      const duration = 2000; // 2 segundos
+      const start = performance.now();
+      
+      function update(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const easeOutQuad = t => t * (2 - t);
+        const value = Math.floor(easeOutQuad(progress) * final);
+        stat.textContent = value;
+        if (progress < 1) requestAnimationFrame(update);
+        else stat.textContent = final;
+      }
+      requestAnimationFrame(update);
+    }
+  });
+}
+
+const observer = new MutationObserver(mutations => {
+  mutations.forEach(m => {
+    if (m.attributeName === 'class' && m.target.classList.contains('active')) {
+      setTimeout(animateNumbers, 1000);
+    }
+  });
+});
+slides.forEach(s => observer.observe(s, { attributes: true }));
+setTimeout(animateNumbers, 1500);
+</script>
+
+</body>
+</html>
